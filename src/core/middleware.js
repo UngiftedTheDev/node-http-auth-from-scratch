@@ -33,7 +33,7 @@ class MiddlewareManager{
                 safeNext(error);
             }
         }
-        next(err)
+        next()
 
     }
 

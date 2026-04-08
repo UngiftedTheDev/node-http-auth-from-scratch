@@ -1,0 +1,99 @@
+# Node HTTP Auth From Scratch
+
+## Introduction
+
+This project is a backend system built from scratch using Node.js without external frameworks like Express.
+
+The goal is to deeply understand how backend systems work at a low level — from handling raw HTTP requests to building a complete authentication system with validation, security, and proper architecture.
+
+Rather than relying on abstractions, this project focuses on rebuilding core backend concepts manually:
+
+* HTTP request/response handling
+* Middleware pipelines
+* Routing systems
+* Input validation and sanitization
+* Authentication flow (planned)
+
+---
+
+## Engineering Mindset
+
+This project is built with a **defensive backend mindset**.
+
+Each feature is designed while considering:
+
+* Edge cases
+* Malicious input
+* Unexpected client behavior
+
+Before implementing functionality, I define a **“mental model space”** where I ask:
+
+* What can go wrong?
+* How can this be abused?
+* How do I prevent it early?
+
+This ensures the system is not just functional, but **predictable and secure**.
+
+---
+
+## Day 1 — Custom HTTP Framework
+
+Rebuilt a minimal HTTP framework from scratch to understand how backend systems operate internally.
+
+### Features
+
+* Raw HTTP server using Node.js
+* Custom routing system (GET, POST)
+* Middleware pipeline with `next()` control flow
+* Manual request body parsing (stream-based)
+* Custom response helpers (`res.send`, `res.json`)
+* Centralized error handling (404, 500)
+
+
+---
+
+## 🔐 Day 2 — Registration, Validation & Whitelisting
+
+Implemented a secure user registration endpoint with proper data handling.
+
+### Features
+
+* `POST /register` endpoint
+* Input validation (name, email, password)
+* Field whitelisting to prevent unwanted data
+* Email normalization (lowercasing)
+* Structured error responses
+
+### Key Concepts
+
+* Input validation vs data normalization
+* Whitelisting for security (preventing privilege injection)
+* Separation of concerns (controller, service, utils)
+* Building predictable and safe APIs
+
+### Debug Note
+
+While testing the registration flow, an issue was encountered where valid input still triggered validation errors.
+
+This was traced to a mismatch between expected and actual request body structure during parsing.
+
+This highlights an important backend principle:
+
+* Always verify incoming data shape (`req.body`)
+* Debug using logging before assuming logic errors
+
+Further refinement of the parsing and validation pipeline will be addressed in subsequent updates.
+
+
+---
+
+## 🎯 Goal
+
+To build a fully functional authentication system including:
+
+* Login & JWT authentication
+* Protected routes
+* Rate limiting
+* Security hardening
+
+All built on top of a custom HTTP framework.
