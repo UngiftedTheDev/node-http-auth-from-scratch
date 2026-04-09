@@ -84,6 +84,35 @@ This highlights an important backend principle:
 
 Further refinement of the parsing and validation pipeline will be addressed in subsequent updates.
 
+## 🔐 Day 3 — Password Hashing & User Storage
+
+Implemented secure user storage and password protection, and fixed previous bug.
+
+### Day 2 debugging
+* It was caused by an early return in the whitelisting function
+
+### Features
+
+* Password hashing using Node.js crypto
+* Salted hashing for improved security
+* File-based user storage (JSON)
+* Duplicate email prevention
+
+### Key Concepts
+
+* Why plain-text passwords are unsafe
+* Importance of salting hashes
+* Basic data persistence
+* Preventing duplicate users
+
+### Security Notes
+
+* Passwords are never stored in plain text
+* Each password is uniquely hashed with a salt
+* Passwords are never returned in console.
+* Only safe user data is returned in responses
+
+
 
 ---
 

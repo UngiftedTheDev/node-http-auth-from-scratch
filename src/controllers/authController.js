@@ -1,7 +1,8 @@
 import { whitelist } from "../utils/whitelist.js";
 import { ALLOWED_USER_FIELDS } from "../constants/userFields.js";
 import { validatorRegister } from "../utils/validator.js";
-import { registerUser } from "../services/authService.js";
+import { registerUserService } from "../services/authService.js";
+import { getUsers } from "../services/userStore.js";
 
 
 
@@ -9,7 +10,6 @@ export const register = (req, res) => {
   
 
     const cleanData = whitelist(req.body, ALLOWED_USER_FIELDS);
-
     //Normalization
     if(cleanData.email){
        cleanData.email = cleanData.email.toLowerCase()
@@ -19,11 +19,35 @@ export const register = (req, res) => {
         return res.status(400).json({errors})
     }
 
-    const user = registerUser(cleanData);
-    return res.status(201).json({
-        message: "User Registered",
-        user,
-    })
+    try {
+        const user = registerUserService(cleanData);
+       return res.status(201).json({
+        message: "User Registered sucessfully",
+        user:{
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            createdAt: user.createdAt
+        }
+       })
+        
+    } catch (error) {
+        return res.status(400).json({
+            error: error.message
+        })
+    }
 
+}
 
+export const getAllUsers = (req, res)=> {
+    try {
+        const users = getUsers()
+        return res.status(200).json({
+            users
+        })
+    } catch (error) {
+        return res.status(400).json({
+            error: error.message
+        })
+    }
 }

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "55f7e94b-9414-42af-8b09-bcdcacd9e471",
+    "name": "Colt",
+    "email": "test@example.com",
+    "password": "69ff124c6332a30f0ac8b07a42f8662e: 80d411572f6ae7afc8bc2cf1d0c1e85c8a788920815cb78e77fa77bfdc96fa09",
+    "createdAt": "2026-04-09T17:46:46.382Z"
+  },
+  {
+    "id": "a529bb43-b750-4e03-bd46-951e5ddb1774",
+    "name": "Irvin McKerton",
+    "email": "imckerton0@nba.com",
+    "password": "cb6becbc2c813d3c2cbe17c232e111da: 3c37e2e40d594bc7f70517eb410ba4c90ec3b0c7e6cd43d9d63dd259f6ed5d74",
+    "createdAt": "2026-04-09T18:04:38.778Z"
+  },
+  {
+    "id": "6695ce77-ba38-4b86-aa71-93a2926a0f5e",
+    "name": "Alfreda Frances",
+    "email": "afrances1@deliciousdays.com",
+    "password": "0ef1c6dcd356168f949c722ef6d17773: 1dc96795efa5589bf006c5e36e29ba5947ae90550776d072e03d965b450582ad",
+    "createdAt": "2026-04-09T18:05:03.675Z"
+  },
+  {
+    "id": "5a32c5f5-cbc7-4b14-b25c-33e8595ba9db",
+    "name": "Toinette Scholfield",
+    "email": "tscholfield6@rediff.com",
+    "password": "41fc92c17956ee113c59b38156b96553: b9dfffb7e89adedaef5f52a6943b476c8d6a055648309c93eb09bb6344caa77e",
+    "createdAt": "2026-04-09T18:05:52.265Z"
+  },
+  {
+    "id": "9513acae-900f-4845-841c-1777c8dde04c",
+    "name": "Luis Tunnicliffe",
+    "email": "ltunnicliffe3@cbsnews.com",
+    "password": "457785be8b752ce011b8ec55cc07f82f: d28ed74de28ec0a7b04a67a989a94ae75b977144fa96af7799e7d68d4150537c",
+    "createdAt": "2026-04-09T18:06:12.271Z"
+  }
+]

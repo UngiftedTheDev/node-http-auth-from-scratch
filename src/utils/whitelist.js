@@ -4,7 +4,7 @@ export const whitelist = (obj, allowedFields)=> {
 
     for(const key of allowedFields){
         if(obj[key] !== undefined){
-            return result[key] = obj[key]
+            result[key] = obj[key]
         }
     }
     return result;

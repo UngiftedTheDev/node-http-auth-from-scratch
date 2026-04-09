@@ -36,7 +36,7 @@ class App{
                 if(req.method === "POST" || req.method === "PUT"){
                    try {
                          req.body = await parserJson(req)
-                         console.log("BODY:", req.body);
+                         
                    } catch (error) {
                        return response.status(400).json({error: "Invalid Json"})
                    }

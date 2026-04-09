@@ -1,4 +1,4 @@
-import { register } from "../controllers/authController.js";
+import { getAllUsers, register } from "../controllers/authController.js";
 import App from "./app.js";
 
 const app = new App();
@@ -17,6 +17,9 @@ app.use((req, res, next)=> {
 app.get("/", (req, res)=> {
     res.send(`<h1> Welcome to the Home Page </h1>`)
 })
+//getting all users
+app.get("/getAllUsers", getAllUsers)
+
 app.post("/blocked", (req, res)=> {
     res.send("You should not be seeing this")
 })
