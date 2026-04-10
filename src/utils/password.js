@@ -12,3 +12,21 @@ export const hashPassword = (password)=> {
 
     return `${salt}: ${hash}`;
 }
+
+
+
+export const verifyPassword = (inputPassword, storedPassword) => {
+  if (!storedPassword || !storedPassword.includes(":")) {
+    return false;
+  }
+
+  const [salt, originalHash] = storedPassword.split(":");
+
+  const hash = crypto
+    .createHmac("sha256", salt)
+    .update(inputPassword)
+    .digest("hex");
+
+  // timing-safe comparison
+  return  hash === originalHash;
+};

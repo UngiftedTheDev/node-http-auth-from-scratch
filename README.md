@@ -52,7 +52,7 @@ Rebuilt a minimal HTTP framework from scratch to understand how backend systems 
 
 ---
 
-## 🔐 Day 2 — Registration, Validation & Whitelisting
+## Day 2 — Registration, Validation & Whitelisting
 
 Implemented a secure user registration endpoint with proper data handling.
 
@@ -84,7 +84,7 @@ This highlights an important backend principle:
 
 Further refinement of the parsing and validation pipeline will be addressed in subsequent updates.
 
-## 🔐 Day 3 — Password Hashing & User Storage
+## Day 3 — Password Hashing & User Storage
 
 Implemented secure user storage and password protection, and fixed previous bug.
 
@@ -111,6 +111,42 @@ Implemented secure user storage and password protection, and fixed previous bug.
 * Each password is uniquely hashed with a salt
 * Passwords are never returned in console.
 * Only safe user data is returned in responses
+
+## Day 4 — Login & Token Authentication
+
+Implemented user login and token-based authentication.
+
+### Features
+
+* POST /login endpoint
+* Password verification using hashing and salting
+* Token generation for authenticated users
+* Secure credential validation flow
+
+### Key Concepts
+
+* Authentication vs authorization
+* Password verification using stored hash and salt
+* Stateless authentication using tokens
+* Token structure (header.payload.signature)
+
+### Security Considerations
+
+* Same error message used for invalid credentials to prevent information leaks
+* Passwords are never exposed or returned
+* Tokens are signed to prevent tampering
+
+### ⚠️ Debug Note
+
+During testing, an issue was encountered where valid login attempts returned "Invalid credentials".
+
+This highlights an important backend principle:
+
+* Always verify the full authentication pipeline (input → lookup → hashing → comparison)
+* Bugs in auth systems are often due to data mismatch or hashing inconsistencies
+
+This will be resolved in the next iteration while refining the authentication flow.
+
 
 
 

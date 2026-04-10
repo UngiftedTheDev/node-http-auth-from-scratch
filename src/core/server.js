@@ -1,4 +1,4 @@
-import { getAllUsers, register } from "../controllers/authController.js";
+import { getAllUsers, loginUser, register } from "../controllers/authController.js";
 import App from "./app.js";
 
 const app = new App();
@@ -25,11 +25,7 @@ app.post("/blocked", (req, res)=> {
 })
 app.post("/register", register);
 
-app.post("/login", (req, res)=> {
-    res.json({
-        body: req.body
-    })
-})
+app.post("/login", loginUser)
 
 // server
 app.listen(PORT)

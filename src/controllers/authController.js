@@ -1,7 +1,7 @@
 import { whitelist } from "../utils/whitelist.js";
 import { ALLOWED_USER_FIELDS } from "../constants/userFields.js";
 import { validatorRegister } from "../utils/validator.js";
-import { registerUserService } from "../services/authService.js";
+import { loginUserService, registerUserService } from "../services/authService.js";
 import { getUsers } from "../services/userStore.js";
 
 
@@ -38,6 +38,27 @@ export const register = (req, res) => {
     }
 
 }
+ 
+//Login users
+export const loginUser = (req, res)=> {
+    try {
+
+        const token = loginUserService(req.body);
+        return res.status(200).json({
+            message: "Login Sucessful",
+            token
+        })
+
+    } catch (error) {
+        return res.status(401).json({
+        error: error.message,
+    });
+    }
+}
+
+
+
+
 
 export const getAllUsers = (req, res)=> {
     try {
