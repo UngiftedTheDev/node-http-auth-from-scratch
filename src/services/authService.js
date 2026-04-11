@@ -27,15 +27,15 @@ export const loginUserService = (data)=> {
     const users = getUsers()
     //check for matching email
     const user = users.find((u)=> u.email.toLowerCase() === data.email.toLowerCase())
-    if(!user) throw new Error("Invalid credentials");
-
+    if(!user) throw new Error("Invalid Email");
+   
 
     if (!data.email || !data.password) {
-        throw new Error("Invalid credentials");
+        throw new Error("Invalid password");
     }
     //checking for matching password
     const isValid = verifyPassword(data.password, user.password)
-    if(!isValid) throw new Error("Invalid credentials");
+    if(!isValid) throw new Error("Password doesn't match");
 
     //generate token
     const token = generateToken({

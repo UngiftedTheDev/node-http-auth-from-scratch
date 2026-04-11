@@ -10,7 +10,7 @@ export const hashPassword = (password)=> {
     .update(password)
     .digest("hex")
 
-    return `${salt}: ${hash}`;
+    return `${salt}:${hash}`;
 }
 
 
@@ -27,6 +27,6 @@ export const verifyPassword = (inputPassword, storedPassword) => {
     .update(inputPassword)
     .digest("hex");
 
-  // timing-safe comparison
+ 
   return  hash === originalHash;
 };
