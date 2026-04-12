@@ -1,4 +1,5 @@
 import { getAllUsers, loginUser, register } from "../controllers/authController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
 import App from "./app.js";
 
 const app = new App();
@@ -12,10 +13,19 @@ app.use((req, res, next)=> {
     }
     next();
 })
+app.use((req, res, next)=> {
+    if(req.url === "/userPage"){
+       return authMiddleware(req, res, next)
+    }
+    next();
+})
 
 //routes
 app.get("/", (req, res)=> {
     res.send(`<h1> Welcome to the Home Page </h1>`)
+})
+app.get("/userPage", (req, res)=> {
+    res.send(`<h1> Welcome to the User Page </h1>`)
 })
 //getting all users
 app.get("/getAllUsers", getAllUsers)

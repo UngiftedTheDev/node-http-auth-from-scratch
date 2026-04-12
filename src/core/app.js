@@ -1,5 +1,5 @@
 import Router from "./router.js"
-import MiddlewareManager from "./middleware.js"
+import MiddlewareManager from "../middleware/middleware.js"
 import http from "http"
 import Response from "../http/reponse.js"
 import parserJson from "../http/parser.js"

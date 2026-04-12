@@ -147,6 +147,29 @@ This highlights an important backend principle:
 
 This will be resolved in the next iteration while refining the authentication flow.
 
+## Day 5 — Protected Routes & Authorization
+
+Implemented route protection using token-based authentication.
+
+### Features
+
+* Auth middleware for verifying tokens
+* Protected routes (e.g., GET /me)
+* Token verification using signature matching
+* Authorization via request headers
+
+### Key Concepts
+
+* Authentication vs authorization
+* Middleware-based access control
+* Stateless session handling with tokens
+* Attaching user data to request object
+
+### Security Notes
+
+* Requests without valid tokens are rejected
+* Tokens are verified before granting access
+* User identity is derived from token payload
 
 
 
