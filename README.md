@@ -1,40 +1,107 @@
-# Node HTTP Auth From Scratch
+# Node HTTP Auth Backend (From Scratch)
 
-## Introduction
+## 🧠 Overview
 
-This project is a backend system built from scratch using Node.js without external frameworks like Express.
+This project is a custom backend system built using Node.js without external frameworks like Express.
 
-The goal is to deeply understand how backend systems work at a low level — from handling raw HTTP requests to building a complete authentication system with validation, security, and proper architecture.
+It reconstructs core backend concepts from the ground up:
 
-Rather than relying on abstractions, this project focuses on rebuilding core backend concepts manually:
+* HTTP request handling
+* Routing system
+* Middleware pipeline
+* Authentication and authorization
+* Security features
 
-* HTTP request/response handling
-* Middleware pipelines
-* Routing systems
+The goal is to deeply understand how backend systems work internally rather than relying on abstractions.
+
+---
+
+## 🚀 Features
+
+* Custom HTTP framework (no Express)
+* Middleware system with chaining
+* Manual JSON request parsing
+* User registration with validation and whitelisting
+* Secure password hashing (crypto + salt)
+* Login system with token generation
+* Protected routes with auth middleware
+* Rate limiting to prevent abuse
+
+---
+
+## 🔐 Authentication Flow
+
+1. User registers → data validated + password hashed
+2. User logs in → credentials verified
+3. Server returns token
+4. Client sends token in `Authorization` header
+5. Middleware verifies token and grants access
+
+---
+
+## 🛡️ Security Considerations
+
 * Input validation and sanitization
-* Authentication flow (planned)
+* Field whitelisting
+* Password hashing with salt
+* Token-based authentication
+* Rate limiting for brute-force protection
 
 ---
 
-## Engineering Mindset
+## ⚙️ Example Usage
 
-This project is built with a **defensive backend mindset**.
+### Register
 
-Each feature is designed while considering:
+```http
+POST /register
+```
 
-* Edge cases
-* Malicious input
-* Unexpected client behavior
+### Login
 
-Before implementing functionality, I define a **“mental model space”** where I ask:
+```http
+POST /login
+```
 
-* What can go wrong?
-* How can this be abused?
-* How do I prevent it early?
+### Access Protected Route
 
-This ensures the system is not just functional, but **predictable and secure**.
+```http
+GET /userPage
+Authorization: Bearer <token>
+```
 
 ---
+
+## 🧠 Key Learnings
+
+* How HTTP servers handle requests internally
+* How middleware pipelines work
+* Difference between authentication and authorization
+* How to securely store and verify passwords
+* How stateless authentication works
+* How to defend APIs against abuse
+
+---
+
+## ⚠️ Limitations
+
+* In-memory rate limiting (not distributed)
+* Custom token implementation (not full JWT spec)
+* File-based storage (not production-ready)
+
+---
+
+## 🎯 Goal
+
+This project focuses on **understanding backend fundamentals deeply**, not just using frameworks.
+
+Future improvements may include:
+
+* Database integration (PostgreSQL)
+* Redis for rate limiting
+* Full JWT implementation
+* Role-based access control
+
 
 ## Day 1 — Custom HTTP Framework
 
