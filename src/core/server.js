@@ -1,5 +1,6 @@
 import { getAllUsers, loginUser, register } from "../controllers/authController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
+import { rateLimit } from "../middleware/rateLimit.js";
 import App from "./app.js";
 
 const app = new App();
@@ -16,6 +17,19 @@ app.use((req, res, next)=> {
 app.use((req, res, next)=> {
     if(req.url === "/userPage"){
        return authMiddleware(req, res, next)
+    }
+    next();
+})
+// app.use((req, res, next)=> {
+//     if(req.url === "/login"){
+//        return rateLimit(req, res, next)
+//     }
+//     next();
+// })
+
+app.use((req, res, next)=> {
+    if(req.url){
+       return rateLimit(req, res, next)
     }
     next();
 })

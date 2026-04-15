@@ -171,6 +171,35 @@ Implemented route protection using token-based authentication.
 * Tokens are verified before granting access
 * User identity is derived from token payload
 
+## Day 6 — Rate Limiting & Abuse Protection
+
+Implemented request throttling to prevent abuse and brute-force attacks.
+
+### Features
+
+* Rate limiting middleware
+* IP-based request tracking
+* Configurable request window and limits
+* 429 Too Many Requests response
+
+### Key Concepts
+
+* Request throttling
+* Abuse prevention
+* Tracking requests per IP
+* Time window-based limiting
+
+### Security Notes
+
+* Protects login endpoint from brute-force attacks
+* Prevents excessive API usage
+* Ensures fair usage of server resources
+
+### Limitations
+
+* In-memory store (resets on restart)
+* Not suitable for distributed systems (future improvement: Redis)
+
 
 
 ---
